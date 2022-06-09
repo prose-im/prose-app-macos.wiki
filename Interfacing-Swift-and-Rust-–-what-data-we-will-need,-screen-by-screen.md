@@ -49,10 +49,23 @@ Requirements:
 
 - Persist the credentials in the Keychain (@nesium or somewhere else?)
   - Add some kind of prefix, we might need to store multiple credentials on the same machine
+- Start the main app
+  - TODO (need access to `NSWindow`)
+
+## MainWindowFeature
+
+### On launch
+
+> This is not a screen (although it could be), but rather an action handled by the `authenticationReducer`.
+
+Requirements:
+
 - Request the user's vCard (@valeriansaliou if not already in the credentials?)
   - @valeriansaliou Is there a "public" and "private" vCard or is there only one version for everyone?
 - Request the server's vCard
   - We will need it for account descriptions
   - Shape: `(JIDDomain) async -> Result<VCard, ContactError>`
-- Start the main app
-  - TODO
+- Request the user's contacts (to the server, not address book permision to the user)
+  - @valeriansaliou can XMPP do this? Or is it only possible to have this from the previous conversations a user had?
+  - Shape: `(JID) async -> Result<[VCard], ContactError>` or `(JID) async -> Stream<Result<VCard, ContactError>>`
+    - @valeriansaliou Probably not a `JID` in input
