@@ -5,6 +5,8 @@
 As it would be require a lot of housekeeping to have one page per view/screen,
 I will group them in features and list them with headings, in alphabetical order.
 
+I also added priorities to requirements, so we can do what to do first
+
 ## AuthenticationFeature
 
 ### Login screen
@@ -24,21 +26,21 @@ Requirements:
     - Do we need an extra security for passing the password around?
     - What do we need in `UserCredentials`? We'll see with other screens / XMPP spec (@valeriansaliou what do you think?)
   - This triggers a login call on the backend, possibly asking for a [MFA](#multi-factor-authentication-mfa)
-- Lost password
+- Lost password (low priority)
   - ??? (link?)
-- No account
+- No account (low priority)
   - Read guide: link
 
 ### Multi Factor Authentication (MFA)
 
 Requirements:
 
-- Confirmation code
+- Confirmation code (low priority)
   - A call to `ProseCore` with a JID (I don't know MFA, you probably have some kind of token for a request? @valeriansaliou) and the confirmation code
     - Shape: `(JID, String) async -> Result<LoginRoute, MFAError>`
-- Code generation error
+- Code generation error (low priority)
   - Link?
-- No account yet
+- No account yet (low priority)
   - `route: LoginRoute = .basic(.init())`
 
 ### Login success
@@ -47,9 +49,9 @@ Requirements:
 
 Requirements:
 
-- Persist the credentials in the Keychain (@nesium or somewhere else?)
+- Persist the credentials in the Keychain (@nesium or somewhere else?) (high priority)
   - Add some kind of prefix, we might need to store multiple credentials on the same machine
-- Start the main app
+- Start the main app (high priority)
   - TODO (need access to `NSWindow`)
 
 ## MainWindowFeature
@@ -60,12 +62,12 @@ Requirements:
 
 Requirements:
 
-- Request the user's vCard (@valeriansaliou if not already in the credentials?)
+- Request the user's vCard (@valeriansaliou if not already in the credentials?) (high priority)
   - @valeriansaliou Is there a "public" and "private" vCard or is there only one version for everyone?
-- Request the server's vCard
+- Request the server's vCard (high priority)
   - We will need it for account descriptions
   - Shape: `(JIDDomain) async -> Result<VCard, ContactError>`
-- Request the user's contacts (to the server, not address book permision to the user)
+- Request the user's contacts (to the server, not address book permision to the user) (high priority)
   - @valeriansaliou can XMPP do this? Or is it only possible to have this from the previous conversations a user had?
   - Shape: `(JID) async -> Result<[VCard], ContactError>` or `(JID) async -> Stream<Result<VCard, ContactError>>`
     - @valeriansaliou Probably not a `JID` in input
