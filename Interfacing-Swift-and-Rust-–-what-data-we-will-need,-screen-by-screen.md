@@ -28,3 +28,15 @@ Requirements:
   - ??? (link?)
 - No account
   - Read guide: link
+
+### Multi Factor Authentication (MFA)
+
+Requirements:
+
+- Confirmation code
+  - A call to `ProseCore` with a JID (I don't know MFA, you probably have some kind of token for a request? @valeriansaliou) and the confirmation code
+    - Shape: `(JID, String) -> Result<LoginRoute, MFAError>`
+- Code generation error
+  - Link?
+- No account yet
+  - `route: LoginRoute = .basic(.init())`
