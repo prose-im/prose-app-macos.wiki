@@ -2,10 +2,29 @@
 > I just want to start writing down what I have in mind so we can all
 > discuss on something and iterate.
 
-## Table of contents
-
 As it would be require a lot of housekeeping to have one page per view/screen,
 I will group them in features and list them with headings, in alphabetical order.
 
-### AuthenticationFeature
+## AuthenticationFeature
 
+### Login screen
+
+Requirements:
+
+- Form validation (low priority)
+  - A call to `ProseCore` to check if the JID is correct
+    - Debounce keystrokes then `String -> Result<JID, JIDParsingError>`
+- Log in button (high priority)
+  - A call to `ProseCore` with a JID and a password, sending back either a success or a failure.
+    - Shape: `(JID, String) -> Result<LoginRoute, AuthenticationError>`
+      - `LoginRoute: .basic(BasicAuthState) | .mfa(MFAState) | .success(UserCredentials)`
+      - `BasicAuthState: (String, String)`
+      - `MFAState: .digits(String)`
+        - Make it an `enum`, so we can support other types in the future
+    - Do we need an extra security for passing the password around?
+    - What do we need in `UserCredentials`? We'll see with other screens / XMPP spec (@valeriansaliou what do you think?)
+  - This triggers a login call on the backend, possibly asking for a [MFA](#multi-factor-authentication-mfa)
+- Lost password
+  - ??? (link?)
+- No account
+  - Read guide: link
