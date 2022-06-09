@@ -16,7 +16,7 @@ Requirements:
     - Debounce keystrokes then `String -> Result<JID, JIDParsingError>`
 - Log in button (high priority)
   - A call to `ProseCore` with a JID and a password, sending back either a success or a failure.
-    - Shape: `(JID, String) -> Result<LoginRoute, AuthenticationError>`
+    - Shape: `(JID, String) async -> Result<LoginRoute, AuthenticationError>`
       - `LoginRoute: .basic(BasicAuthState) | .mfa(MFAState) | .success(UserCredentials)`
       - `BasicAuthState: (String, String)`
       - `MFAState: .digits(String)`
@@ -35,8 +35,24 @@ Requirements:
 
 - Confirmation code
   - A call to `ProseCore` with a JID (I don't know MFA, you probably have some kind of token for a request? @valeriansaliou) and the confirmation code
-    - Shape: `(JID, String) -> Result<LoginRoute, MFAError>`
+    - Shape: `(JID, String) async -> Result<LoginRoute, MFAError>`
 - Code generation error
   - Link?
 - No account yet
   - `route: LoginRoute = .basic(.init())`
+
+### Login success
+
+> This is not a screen (although it could be), but rather an action handled by the `authenticationReducer`.
+
+Requirements:
+
+- Persist the credentials in the Keychain (@nesium or somewhere else?)
+  - Add some kind of prefix, we might need to store multiple credentials on the same machine
+- Request the user's vCard (@valeriansaliou if not already in the credentials?)
+  - @valeriansaliou Is there a "public" and "private" vCard or is there only one version for everyone?
+- Request the server's vCard
+  - We will need it for account descriptions
+  - Shape: `(JIDDomain) async -> Result<VCard, ContactError>`
+- Start the main app
+  - TODO
