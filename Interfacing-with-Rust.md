@@ -71,5 +71,6 @@ Requirements:
   - Shape: `(JIDDomain) async -> Result<VCard, ContactError>`
 - Request the user's contacts (to the server, not address book permision to the user) (high priority)
   - @valeriansaliou can XMPP do this? Or is it only possible to have this from the previous conversations a user had?
+    - I guess it's what's called the "roster" https://datatracker.ietf.org/doc/html/rfc6121#section-2
   - Shape: `(JID) async -> Result<[VCard], ContactError>` or `(JID) async -> Stream<Result<VCard, ContactError>>`
     - @valeriansaliou Probably not a `JID` in input
