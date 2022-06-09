@@ -5,7 +5,7 @@
 As it would be require a lot of housekeeping to have one page per view/screen,
 I will group them in features and list them with headings, in alphabetical order.
 
-I also added priorities to requirements, so we can do what to do first
+I also added priorities to requirements, so we can do what to do first.
 
 ## AuthenticationFeature
 
