@@ -13,6 +13,8 @@ I also added priorities to requirements, so we can do what to do first.
 
 ### Login screen
 
+![Initiate Login (Password)](https://user-images.githubusercontent.com/37386490/173010894-03c30009-2617-43b5-8295-f17e67148201.jpg)
+
 Requirements:
 
 - Form validation (low priority)
@@ -34,6 +36,8 @@ Requirements:
   - Read guide: link
 
 ### Multi Factor Authentication (MFA)
+
+![Initiate Login (MFA)](https://user-images.githubusercontent.com/37386490/173010978-543e6c35-f3be-48eb-a80b-d75b20f13d03.jpg)
 
 Requirements:
 
@@ -59,6 +63,8 @@ Requirements:
 ## MainWindowFeature
 
 ### On launch
+
+![Baseline](https://user-images.githubusercontent.com/37386490/173011151-a636659c-abb1-48e5-bfc3-09709589b308.jpg)
 
 > This is not a screen (although it could be), but rather an action handled by the `authenticationReducer`.
 
