@@ -80,3 +80,26 @@ Requirements:
     - I guess it's what's called the "roster" https://datatracker.ietf.org/doc/html/rfc6121#section-2
   - Shape: `(JID) async -> Result<[VCard], ContactError>` or `(JID) async -> Stream<Result<VCard, ContactError>>`
     - @valeriansaliou Probably not a `JID` in input
+- Start streaming incoming messages
+  - Shape: `(JID) -> AnyPublisher<Message, Never>`
+    - @valeriansaliou Probably not a `JID` in input
+    - `Message: (from: JID, to: JID, content: String, attachments: ???)`
+      - `to` is required, as we need to know if the message goes to a group or in the DMs for example
+      - How to know if it's in a thread? I don't remember the XEP
+  - When receiving a message, the reducer:
+    - Adds a new entry in the unread stack
+    - Adds a new entry in the "Replies", "Direct messages" or "People & groups" depending on the origin of the message
+    - Adds a new entry in the correct conversation
+- Subscribe to push notifications
+  - I don't know how this is handled
+
+### Chat
+
+![Baseline](https://user-images.githubusercontent.com/37386490/173011151-a636659c-abb1-48e5-bfc3-09709589b308.jpg)
+
+Notes:
+
+- Store the messages in a ring buffer, to avoid storing too many messages in memory
+- Keep the unread count separated from the collection of messages, to allow emptying the collection (for memory cleanup) and to improve performance (no `reduce(0, +)` on all messages to find the count)
+- After some time, empty the message buffer, to free some memory?
+  - Reset the timer every time a new message arrives in this conversation, as the user might probably want to open the conversation after a notification
