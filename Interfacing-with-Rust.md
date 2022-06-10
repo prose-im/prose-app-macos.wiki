@@ -97,9 +97,43 @@ Requirements:
 
 ![Baseline](https://user-images.githubusercontent.com/37386490/173011151-a636659c-abb1-48e5-bfc3-09709589b308.jpg)
 
+> We're talking about the middle view, the chat with the bar.
+
 Notes:
 
 - Store the messages in a ring buffer, to avoid storing too many messages in memory
 - Keep the unread count separated from the collection of messages, to allow emptying the collection (for memory cleanup) and to improve performance (no `reduce(0, +)` on all messages to find the count)
 - After some time, empty the message buffer, to free some memory?
   - Reset the timer every time a new message arrives in this conversation, as the user might probably want to open the conversation after a notification
+
+Requirements:
+
+- When opening a chat
+  - Subscribe to "typing" notifications
+    - Shape: `(JID) -> AnyPublisher<JID, Never>` or `(JID) -> AnyPublisher<String, Never>`
+    - Store in a `SortedSet`, to avoid duplicates and keep typing order (otherwise it could look bad when updating the list)
+- When closing a chat
+  - Unsubscribe from "typing" notifications (we're not currently displaying it in the sidebar)
+
+### Chat info pane
+
+![Baseline](https://user-images.githubusercontent.com/37386490/173011151-a636659c-abb1-48e5-bfc3-09709589b308.jpg)
+
+> We're talking about the pane on the right side.
+
+Requirements:
+
+- When opening the pane
+  - Fetch the user/group vCard
+  - Subscribe to presence nofitications (XEP-0012/XEP-0256, which one?)
+    - This allow displaying "Active 1 min ago" for example
+    - On receive
+      - If the presence is "away" or "xa"
+        - Map the date to a string for the state (i.e. "Active 1 min ago")
+        - Depending on the scale (minutes/hours/days), start a recurring task which will update the state's message (i.e. "Active 2 mins ago")
+      - If the presence is "online" (not sure about this one)
+        - Change the state's message
+        - Cancel any timer updating the presence string    
+- When closing the pane
+  - Unsubscribe from presence nofitications (XEP-0012/XEP-0256, which one?)
+  - Stop presence timer
